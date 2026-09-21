@@ -1,6 +1,8 @@
 package com.lg.leetcodedemo.addtwonumbers;
 
 /**
+ * 两数和
+ * 给定两个非空链表来表示两个非负整数。位数按照逆序方式存储，并且每个节点只存储单个数字。将两数相加返回一个新的链表。
  * @PackageName: com.lg.leetcodedemo.addtwonumbers
  * @ClassName: AddTwoNumbers
  * @Description: 两数和

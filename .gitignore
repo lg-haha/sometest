@@ -36,3 +36,5 @@ build/
 /AGENTS.md
 /.feisuan/
 /.claude/
+/rustfs-study/frontend/node/
+/rustfs-study/frontend/node_modules/

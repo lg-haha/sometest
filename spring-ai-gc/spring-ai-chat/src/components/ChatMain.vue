@@ -40,18 +40,18 @@ function scrollToBottom() {
 async function handleSend() {
   const text = inputText.value.trim()
   if (!text || !props.conversation || props.isStreaming) return
-
+  const conv = props.conversation
   const userMessage: ChatMessage = {
     id: crypto.randomUUID(),
     role: 'user',
     content: text,
     timestamp: Date.now()
   }
-  props.conversation.messages.push(userMessage)
+  conv.messages.push(userMessage)
 
   // 设置会话标题（取第一条消息的前 20 个字符）
-  if (props.conversation.messages.filter(m => m.role === 'user').length === 1) {
-    props.conversation.title = text.slice(0, 20) + (text.length > 20 ? '...' : '')
+  if (conv.messages.filter(m => m.role === 'user').length === 1) {
+    conv.title = text.slice(0, 20) + (text.length > 20 ? '...' : '')
   }
 
   const assistantMessage: ChatMessage = {
@@ -61,10 +61,10 @@ async function handleSend() {
     timestamp: Date.now(),
     model: currentModel.value
   }
-  props.conversation.messages.push(assistantMessage)
+  conv.messages.push(assistantMessage)
   // 通过响应式数组获取 Proxy 包装后的对象引用，确保后续修改能触发视图更新
-  const assistantIdx = props.conversation.messages.length - 1
-  props.conversation.model = currentModel.value
+  const assistantIdx = conv.messages.length - 1
+  conv.model = currentModel.value
 
   inputText.value = ''
   emit('update:isStreaming', true)
@@ -73,15 +73,15 @@ async function handleSend() {
   abortController = streamChat(
     {
       message: text,
-      conversationId: props.conversation.id,
+      conversationId: conv.id,
       model: currentModel.value
     },
     (chunk) => {
-      props.conversation.messages[assistantIdx].content += chunk
+      conv.messages[assistantIdx].content += chunk
       scrollToBottom()
     },
     (error) => {
-      props.conversation.messages[assistantIdx].content = `请求失败: ${error.message}`
+      conv.messages[assistantIdx].content = `请求失败: ${error.message}`
       emit('update:isStreaming', false)
       abortController = null
     },

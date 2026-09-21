@@ -2,7 +2,9 @@ package com.lg.algorithmconcept.array;
 
 /**
  * 冒泡排序
- *
+ *描述： 冒泡排序的基本思想是：比较相邻的元素，如果前一个元素比后一个元素大，则交换位置
+ * 每一轮循环结束后，最大的元素会被排到数组的最后面，因此需要n-1次循环，每次循环比较相邻的元素，比较次数为n-1次，比较次数为n(n-1)/2次，时间复杂度为O(n^2)
+ * 空间复杂度为O(1)
  * @PackageName: com.lg.algorithmconcept.array
  * @ClassName: BubbleSort
  * @Description:
