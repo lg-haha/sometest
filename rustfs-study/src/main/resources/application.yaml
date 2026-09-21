@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: rustfs-study
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+server:
+  port: 8071
+  servlet:
+    encoding:
+      # 强制 UTF-8 解析请求（含 multipart 文件名），否则中文文件名上传后 key 会乱码
+      charset: UTF-8
+      force: true
+
+# RustFS 连接配置
+rustfs:
+  endpoint: http://localhost:9100
+  access-key: fadk67IC9Fypjj6x1boR
+  secret-key: 2TzcvDc2ue88gN84RzhJ42RfslXdDj5nvQZ4W9ss
+  bucket: my-first
+  region: us-east-1
