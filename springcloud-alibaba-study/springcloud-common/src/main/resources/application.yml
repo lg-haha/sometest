@@ -1,0 +1,16 @@
+server:
+  port: 8432
+spring:
+  application:
+    name: common-demo
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+      username: nacos
+      password: 123456
+      config:
+        import-check:
+          enabled: false
+      discovery:
+        enabled: true
+        group: DEFAULT_GROUP

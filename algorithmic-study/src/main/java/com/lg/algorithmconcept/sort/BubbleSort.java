@@ -1,4 +1,4 @@
-package com.lg.algorithmconcept.array;
+package com.lg.algorithmconcept.sort;
 
 /**
  * 冒泡排序
