@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: langchain4j-study
+server:
+  port: 9311

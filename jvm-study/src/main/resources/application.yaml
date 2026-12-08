@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: jvm-study
+server:
+  port: 9113

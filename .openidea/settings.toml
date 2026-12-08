@@ -1,0 +1,6 @@
+[languages.java]
+jdk = "C:/Program Files/Java/jdk-21.0.12.1"
+jdtlsJdk = "C:/Program Files/Java/jdk-21.0.12.1"
+[languages.java.maven]
+localRepository = 'E:\maven\ck'
+userSettings = 'E:\maven\apache-maven-3.8.4-bin\apache-maven-3.8.4\conf\settings.xml'
